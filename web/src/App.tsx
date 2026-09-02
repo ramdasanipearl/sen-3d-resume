@@ -32,7 +32,7 @@ const COPY = {
   zh: {
     title: 'About Sen',
     paragraphs: [
-      '我是 Sen——一个游走在代码与艺术之间的创意技术人。我常年和 Coding、创意、有趣的交互 & 设计、CG 创作等打交道，喜欢研究并组合不同领域的技能，来创造并探索更多可能性。',
+      'I am Tianyun.',
     ],
   },
 }
