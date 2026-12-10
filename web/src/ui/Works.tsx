@@ -48,17 +48,25 @@ function SectionCard({
       <div className="wk-card-head">
         <span className="wk-card-no">{section.no}</span>
         <h3 className="wk-card-title">{section.title}</h3>
-        <span className="wk-card-tagline">{section.tagline}</span>
+        {section.tagline && <span className="wk-card-tagline">{section.tagline}</span>}
       </div>
-      <div className="wk-card-cover">
-        {cover && !coverError ? (
-          <img src={cover} alt="" onError={() => setCoverError(true)} />
-        ) : (
-          <div className="wk-card-cover-ph" aria-hidden="true">
-            <span className="wk-card-cover-no">{section.no}</span>
-          </div>
-        )}
-      </div>
+      {/* a project with a highlight shows it instead of the cover box; a text-only card (note) has neither */}
+      {section.highlight ? (
+        <div className="wk-highlight">
+          <span className="wk-highlight-value">{section.highlight.value}</span>
+          <span className="wk-highlight-caption">{section.highlight.caption}</span>
+        </div>
+      ) : !section.note && (
+        <div className="wk-card-cover">
+          {cover && !coverError ? (
+            <img src={cover} alt="" onError={() => setCoverError(true)} />
+          ) : (
+            <div className="wk-card-cover-ph" aria-hidden="true">
+              <span className="wk-card-cover-no">{section.no}</span>
+            </div>
+          )}
+        </div>
+      )}
       <SectionWorks section={section} data={data} onOpen={onOpen} />
     </div>
   )
@@ -76,6 +84,34 @@ function SectionWorks({
 }) {
   return (
     <div className="wk-card-body">
+      {section.details && (
+        <dl className="wk-qa">
+          {section.details.map((d) => (
+            <div key={d.label} className="wk-qa-row">
+              <dt className="wk-qa-label">{d.label}</dt>
+              <dd className="wk-qa-text">{d.text}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      {section.note && <p className="wk-note">{section.note}</p>}
+
+      {section.links && (
+        <p className="wk-links">
+          {section.links.map((l) => (
+            <a
+              key={l.href}
+              className="wk-link"
+              href={l.href}
+              {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              {l.label}
+            </a>
+          ))}
+        </p>
+      )}
+
       {section.items && (
         <ul className="wk-list">
           {section.items.map((it, i) => (

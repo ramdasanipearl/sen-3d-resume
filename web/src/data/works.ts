@@ -35,6 +35,14 @@ export interface WorkSection {
   groups?: WorkGroup[]
   awards?: string[]
   footer?: string
+  /** labelled lines shown on the card, e.g. { label: 'Question', text: '…' } */
+  details?: { label: string; text: string }[]
+  /** a plain paragraph shown on the card (used by the "How I think" and "Let's talk" cards) */
+  note?: string
+  /** one large highlighted number or phrase with a small caption, shown instead of the cover box */
+  highlight?: { value: string; caption: string }
+  /** links shown under the note (used by the "Let's talk" card) */
+  links?: { label: string; href: string }[]
 }
 
 export interface WorksLang {
@@ -51,6 +59,76 @@ export interface WorksLang {
   sections: WorkSection[]
 }
 
+// Works (English only), shared by both UI languages: one card per project, then the
+// "How I think" and "Let's talk" cards. Each project card shows labelled lines (Question, Approach,
+// Finding, Recommendation); a line is left out when there is nothing to say.
+const SECTIONS: WorkSection[] = [
+  {
+    id: 'customer-retention',
+    no: '01',
+    title: 'Customer Retention Analysis',
+    tagline: 'SQL',
+    highlight: { value: '27% to 77%', caption: 'return rate by week-one activity' },
+    details: [
+      { label: 'Question', text: 'Which viewers stay on a streaming platform after their first month?' },
+      {
+        label: 'Approach',
+        text: 'Used SQL on 600+ users and 100K ratings, comparing users by how active they were in week one.',
+      },
+      {
+        label: 'Finding',
+        text: 'Only 27% of viewers return after month one, but 77% return if they were active 3+ days in week one.',
+      },
+      { label: 'Recommendation', text: 'Focus onboarding on the first week.' },
+    ],
+  },
+  {
+    id: 'banking-transactions',
+    no: '02',
+    title: 'Banking Transactions and Payments Analytics',
+    tagline: 'SQL',
+    highlight: { value: '42 flagged', caption: 'transactions above 3x average debit' },
+    details: [
+      { label: 'Question', text: 'How can a bank spot unusual transactions?' },
+      {
+        label: 'Approach',
+        text: "Designed a normalized database with 50 customers, 71 accounts, 1,240 transactions and 4 payment channels. Wrote a CTE query comparing each debit to its account's average.",
+      },
+      { label: 'Finding', text: "42 transactions flagged as above 3x the account's average debit." },
+    ],
+  },
+  {
+    id: 'chipmit-tracker',
+    no: '03',
+    title: 'ChipMIT Programme Tracker',
+    tagline: 'Excel',
+    highlight: { value: '14 roles', caption: 'tracked across 5 events and 10 milestones' },
+    details: [
+      { label: 'Question', text: "How do you keep a new club's first year organised?" },
+      { label: 'Approach', text: 'Built an Excel tracker covering 5 events, 10 milestones and 14 roles.' },
+      { label: 'Finding', text: 'One status dashboard for the whole year.' },
+    ],
+  },
+  {
+    id: 'how-i-think',
+    no: '04',
+    title: 'How I think',
+    tagline: '',
+    note: 'Engineers break a messy problem into parts, test each part and trust evidence over guesses. I use the same habit on business questions. In the retention project, I compared users by week-one activity and let the numbers point to the answer.',
+  },
+  {
+    id: 'lets-talk',
+    no: '05',
+    title: "Let's talk",
+    tagline: '',
+    note: 'Open to analytics and consulting roles.',
+    links: [
+      { label: 'ramdasani.pearl@gmail.com', href: 'mailto:ramdasani.pearl@gmail.com' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/pearlramdasani1905' },
+    ],
+  },
+]
+
 export const WORKS: Record<'zh' | 'en', WorksLang> = {
   zh: {
     title: 'Works',
@@ -63,70 +141,7 @@ export const WORKS: Record<'zh' | 'en', WorksLang> = {
     phImageLabel: '图片 / 视频',
     phButtonLabel: '跳转按钮',
     countLabel: (n) => `${n} 件作品`,
-    sections: [
-      {
-        id: 'ad',
-        no: '01',
-        title: '广告项目',
-        tagline: '坏打印机工作室',
-        items: [
-          { name: '谁在弹古琴', meta: '互动项目', slug: 'guqin' },
-          { name: '新加坡联合早报 · 校园时光机', meta: '互动项目', slug: 'time-machine' },
-          { name: '动画合集', meta: '动画', slug: 'animation-collection' },
-          { name: '其他作品', slug: 'other-works' },
-        ],
-        awards: ['虎啸奖', 'FWA', 'Awwwards'],
-      },
-      {
-        id: 'maker',
-        no: '02',
-        title: '自媒体',
-        tagline: '23 万关注 ｜ 年更博主',
-        items: [
-          {
-            name: '我把工作室的玻璃墙改造成了游戏机',
-            meta: '1700 万 播放',
-            tags: ['B站每周必看', 'B站热搜'],
-            slug: 'glass-wall-arcade',
-          },
-          {
-            name: '我把代码写入狗狗的衣服里',
-            meta: '900 万 播放',
-            tags: ['微博 / 抖音 / B站 三平台热搜榜'],
-            slug: 'dog-code-clothes',
-          },
-          {
-            name: '我把 Switch 放大十倍，做成了智能猫窝',
-            meta: '500 万 播放',
-            tags: ['B站每周必看'],
-            slug: 'switch-cat-house',
-          },
-          { name: '我们在80年代的红白机游戏里结婚啦！！', slug: 'retro-game-wedding' },
-        ],
-        footer: '3D 建模 · 3D 打印 · PCB 设计 · 嵌入式开发 · 软件开发 · 动画包装',
-      },
-      {
-        id: 'product',
-        no: '03',
-        title: '产品',
-        tagline: 'ZOOOP',
-        items: [
-          { name: 'ZOOOP', meta: 'AI 原生创作平台', link: 'https://zooop.ai/', slug: 'zooop' },
-        ],
-      },
-      {
-        id: 'graphics',
-        no: '04',
-        title: '个人业余作品',
-        tagline: 'Raymarching · WebGL · Blender',
-        items: [
-          { name: 'Raymarching', slug: 'raymarching' },
-          { name: 'WebGL', slug: 'webgl' },
-          { name: 'Blender', slug: 'blender' },
-          { name: '其他业余作品', slug: 'other-side-works' },
-        ],
-      },
-    ],
+    sections: SECTIONS,
   },
   en: {
     title: 'Works',
@@ -139,81 +154,14 @@ export const WORKS: Record<'zh' | 'en', WorksLang> = {
     phImageLabel: 'Image / Video',
     phButtonLabel: 'Link button',
     countLabel: (n) => `${n} works`,
-    sections: [
-      {
-        id: 'ad',
-        no: '01',
-        title: 'Advertising',
-        tagline: 'HOTSAR · Bad Printer',
-        items: [
-          { name: 'Who’s Talking About Guqin', meta: 'Interactive', slug: 'guqin' },
-          { name: 'Lianhe Zaobao · Campus Time Machine', meta: 'Interactive', slug: 'time-machine' },
-          { name: 'Animation Reel', meta: 'Animation', slug: 'animation-collection' },
-          { name: 'Other works', slug: 'other-works' },
-        ],
-        awards: ['Tiger Roar', 'FWA', 'Awwwards'],
-      },
-      {
-        id: 'maker',
-        no: '02',
-        title: 'Content Creator',
-        tagline: '230K followers',
-        items: [
-          {
-            name: '“I Turned the Studio’s Glass Wall into a Game Console”',
-            meta: '17M views',
-            tags: ['Bilibili Weekly Picks', 'Bilibili Trending'],
-            slug: 'glass-wall-arcade',
-          },
-          {
-            name: '“I Wrote Code into My Dog’s Clothes”',
-            meta: '9M views',
-            tags: ['Trending on Weibo / Douyin / Bilibili'],
-            slug: 'dog-code-clothes',
-          },
-          {
-            name: '“I Made a 10× Switch into a Smart Cat House”',
-            meta: '5M views',
-            tags: ['Bilibili Weekly Picks'],
-            slug: 'switch-cat-house',
-          },
-          { name: '“We Got Married in an 80s Famicom Game!!”', slug: 'retro-game-wedding' },
-        ],
-        footer: 'Tech: 3D modeling · 3D printing · PCB design · embedded · software · motion graphics',
-      },
-      {
-        id: 'product',
-        no: '03',
-        title: 'Products',
-        tagline: 'ZOOOP',
-        items: [
-          { name: 'ZOOOP', meta: 'AI-native creation platform', link: 'https://zooop.ai/', slug: 'zooop' },
-        ],
-      },
-      {
-        id: 'graphics',
-        no: '04',
-        title: 'Side Projects',
-        tagline: 'Raymarching · WebGL · Blender',
-        items: [
-          { name: 'Raymarching', slug: 'raymarching' },
-          { name: 'WebGL', slug: 'webgl' },
-          { name: 'Blender', slug: 'blender' },
-          { name: 'Other side projects', slug: 'other-side-works' },
-        ],
-      },
-    ],
+    sections: SECTIONS,
   },
 }
 
-// 板块配图（横向画廊每张卡片左侧的整高封面）。放到 public/works/covers/ 下。
+// 板块配图（横向画廊每张卡片左侧的整高封面）。放到 public/works/covers/ 下，按板块 id 登记，例如：
+//   'section-1': `${import.meta.env.BASE_URL}works/covers/section-1.jpg`,
 // 缺图时左栏用大编号渐变占位，放入图片后自动点亮。
-export const SECTION_COVERS: Record<string, string> = {
-  ad: `${import.meta.env.BASE_URL}works/covers/ad.jpg`,
-  maker: `${import.meta.env.BASE_URL}works/covers/maker.jpg`,
-  product: `${import.meta.env.BASE_URL}works/covers/product.jpg`,
-  graphics: `${import.meta.env.BASE_URL}works/covers/graphics.jpg`,
-}
+export const SECTION_COVERS: Record<string, string> = {}
 
 // 统计一个板块的作品数（items 或 groups 求和），用于索引行 hover 显示
 export function sectionCount(section: WorkSection): number {

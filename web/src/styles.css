@@ -546,24 +546,6 @@ canvas {
   transform: translateY(-2px);
 }
 
-/* ZOOOP 动态 logo */
-.zooop-logo-link {
-  pointer-events: auto;
-  display: inline-flex;
-  color: var(--ink);
-  transition: color 0.2s ease;
-}
-
-.zooop-logo-link:hover {
-  color: #ffd9b3;
-}
-
-.zooop-logo {
-  display: block;
-  height: 20.8px;
-  width: auto;
-}
-
 /* 中文履历：行距放宽一点更耐读 */
 .resume[lang='zh'] .tl-points li,
 .resume[lang='zh'] .tl-role {
@@ -1530,4 +1512,371 @@ canvas {
   .wk-line-tag {
     font-size: 11.5px;
   }
+}
+
+/* ==================================================================
+   Readability on the pink background: dark text on soft white panels.
+   Kept at the end of the file so it overrides the light-on-dark rules above
+   (including the mobile block). Colours only; the background, 3D scene and
+   camera are untouched.
+   ================================================================== */
+:root {
+  --read-ink: #1f1a1d;
+  --read-muted: rgba(31, 26, 29, 0.72);
+  --read-faint: rgba(31, 26, 29, 0.5);
+  --read-line: rgba(31, 26, 29, 0.14);
+  --read-panel: rgba(255, 255, 255, 0.76);
+  --read-accent: #9c3b5a; /* hover / emphasis: deep rose, readable on white */
+}
+
+/* About: the panel sits on .about itself. Its scroll-driven `filter: blur()`
+   would stop a backdrop-filter on any child from seeing the scene. */
+.about {
+  max-width: min(760px, 92vw);
+  padding: clamp(20px, 3vw, 34px) clamp(22px, 3.6vw, 44px);
+  border-radius: 22px;
+  background: var(--read-panel);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 40px rgba(31, 26, 29, 0.08);
+}
+.about-title,
+.about-body {
+  color: var(--read-ink);
+}
+.about-link {
+  border-bottom-color: rgba(31, 26, 29, 0.4);
+}
+.about-link:hover {
+  color: var(--read-accent);
+  border-bottom-color: var(--read-accent);
+}
+
+/* Hero corner text and scroll cue sit straight on the light pink: dark ink. */
+.hero-meta {
+  color: var(--read-muted);
+}
+.hero-meta .hm-name {
+  color: var(--read-ink);
+}
+.hero-mark {
+  color: var(--read-faint);
+}
+.scroll-cue {
+  color: var(--read-muted);
+}
+
+/* Résumé: title and each entry's text block on a panel. */
+.resume-title {
+  padding: 10px 22px;
+  border-radius: 16px;
+  background: var(--read-panel);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--read-ink);
+  text-shadow: none;
+}
+.tl-body {
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: var(--read-panel);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.tl-period {
+  color: var(--read-muted);
+}
+.tl-place,
+.tl-group-head {
+  color: var(--read-ink);
+}
+.tl-role {
+  color: rgba(31, 26, 29, 0.82);
+}
+.tl-points li {
+  color: var(--read-ink);
+}
+.tl-points li::before,
+.tl-group-sub {
+  color: var(--read-muted);
+}
+
+/* Works: the card becomes a white panel with dark text. No backdrop-filter here
+   on purpose: the original code avoids live blur on this card while it slides
+   sideways, to keep scrolling smooth. */
+.wk-card {
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--read-ink);
+}
+.wk-card-no {
+  color: var(--read-faint);
+}
+.wk-card-title {
+  color: var(--read-ink);
+}
+.wk-card-tagline {
+  color: var(--read-muted);
+}
+.wk-line {
+  border-bottom-color: var(--read-line);
+}
+.wk-line-name {
+  color: var(--read-ink);
+}
+.wk-line-btn:hover .wk-line-name,
+.wk-line-btn:focus-visible .wk-line-name {
+  color: var(--read-accent);
+}
+.wk-line-num {
+  color: var(--read-accent);
+}
+.wk-line-tag {
+  color: var(--read-muted);
+}
+.wk-line-tag::before {
+  color: var(--read-faint);
+}
+.wk-sub-head,
+.wk-foot-line {
+  color: var(--read-muted);
+}
+.wk-foot-label {
+  color: var(--read-faint);
+}
+.wk-foot-val.accent {
+  color: var(--read-accent);
+}
+
+/* "Works" heading and "Keep scrolling" hint sit on the dimmed pink: small panels. */
+.wk-gallery-title,
+.wk-hint {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--read-panel);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.wk-gallery-title {
+  color: var(--read-ink);
+}
+.wk-hint {
+  color: var(--read-muted);
+}
+
+/* "SCROLL" label sits over the character's dark top: give it a small panel too. */
+.scroll-cue-label {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--read-panel);
+  color: var(--read-muted);
+}
+
+/* Phones: keep the readability rules usable at small widths. */
+@media (max-width: 640px) {
+  /* the base size bottoms out at 8px on a phone, too small to read */
+  .about-body {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  /* the bottom-left tagline lands on the character's dark top here */
+  .hm-bl {
+    padding: 4px 10px;
+    border-radius: 10px;
+    background: var(--read-panel);
+  }
+  /* restore the spacing the mobile layout gives the "Works" heading */
+  .wk-gallery-title {
+    display: inline-block;
+    margin: clamp(16px, 4vh, 40px) clamp(24px, 6vw, 80px) clamp(20px, 5vh, 48px);
+  }
+}
+
+/* ==================================================================
+   About card: size and position only (keeps the face clear).
+   Desktop: compact card in the bottom-left corner, just above the corner tagline.
+   Phone: short card pinned to the bottom, under the chin.
+   The scroll fade still applies (it is set inline on .about by App.tsx).
+   ================================================================== */
+.hero {
+  position: relative;
+}
+.about {
+  --m: clamp(16px, 2.4vh, 30px); /* same frame margin as .hero-chrome */
+  position: absolute;
+  z-index: 1;
+  text-align: left;
+}
+.about-body {
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+@media (min-width: 641px) {
+  .about {
+    left: calc(var(--m) + 20px); /* lines up with the corner tagline */
+    bottom: calc(var(--m) + 52px); /* sits just above the corner tagline */
+    width: min(320px, calc(100vw - 2 * (var(--m) + 20px)));
+    max-width: 320px;
+    padding: 20px 22px;
+    border-radius: 18px;
+  }
+  .about-title {
+    font-size: 40px;
+    margin-bottom: 0.2em;
+  }
+  .about-body {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 640px) {
+  .about {
+    left: 14px;
+    right: 14px;
+    bottom: calc(var(--m) + 58px); /* above the two-line corner tagline */
+    max-width: none;
+    max-height: 28vh;
+    overflow: hidden;
+    padding: 12px 16px;
+    border-radius: 16px;
+  }
+  .about-title {
+    font-size: 22px;
+    margin-bottom: 0.15em;
+  }
+  .about-body {
+    font-size: 13px;
+    line-height: 1.4;
+    margin-top: 0.35em;
+  }
+  /* the scroll cue sits exactly where the card now goes on a phone: hide it here */
+  .scroll-cue {
+    display: none;
+  }
+}
+
+/* Works cards: labelled lines (Question / Approach / Finding / Recommendation)
+   and the "How I think" note. Dark text on the card's soft white panel. */
+.wk-qa {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.8vh, 18px);
+  margin: 0;
+}
+.wk-qa-row {
+  display: grid;
+  grid-template-columns: 9.5em 1fr;
+  gap: 0 1.2em;
+  align-items: baseline;
+}
+.wk-qa-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--read-accent);
+}
+.wk-qa-text {
+  margin: 0;
+  font-size: clamp(13px, 1.25vw, 16px);
+  line-height: 1.5;
+  color: var(--read-ink);
+}
+.wk-note {
+  max-width: 34em;
+  font-size: clamp(15px, 1.6vw, 20px);
+  line-height: 1.6;
+  color: var(--read-ink);
+}
+@media (max-width: 640px) {
+  .wk-qa-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+/* Works: one large highlighted number or phrase per project, in place of the cover box.
+   Same palette: deep-rose figure, dark caption, on the card's soft white panel. */
+.wk-highlight {
+  flex: none;
+  align-self: flex-end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  margin-right: clamp(12px, 6%, 80px);
+  text-align: right;
+}
+.wk-highlight-value {
+  font-size: clamp(34px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--read-accent);
+}
+.wk-highlight-caption {
+  max-width: 18em;
+  font-size: clamp(12px, 1.1vw, 14px);
+  letter-spacing: 0.04em;
+  color: var(--read-muted);
+}
+
+/* "Let's talk" links */
+.wk-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 1.4em;
+}
+.wk-link {
+  pointer-events: auto;
+  font-size: clamp(15px, 1.5vw, 18px);
+  color: var(--read-ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(31, 26, 29, 0.4);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.wk-link:hover {
+  color: var(--read-accent);
+  border-bottom-color: var(--read-accent);
+}
+@media (max-width: 640px) {
+  .wk-highlight {
+    align-self: flex-start;
+    align-items: flex-start;
+    text-align: left;
+    margin-right: 0;
+  }
+}
+
+/* Credit footer at the very end of the page: small dark text on the soft white panel */
+.site-credit {
+  display: flex;
+  justify-content: center;
+  padding: 40px var(--m, 24px) 48px;
+}
+.site-credit-panel {
+  margin: 0;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--read-panel);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--read-ink);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+.site-credit-panel a {
+  pointer-events: auto;
+  color: var(--read-ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(31, 26, 29, 0.4);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.site-credit-panel a:hover {
+  color: var(--read-accent);
+  border-bottom-color: var(--read-accent);
 }

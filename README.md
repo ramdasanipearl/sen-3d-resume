@@ -22,10 +22,6 @@
   <a href="README.en.md">English</a>
 </p>
 
-<p align="center">
-  <a href="https://about.senbuzy.com/"><img src="docs/preview.jpg" alt="3D 简历首屏：滚动驱动的人物模型 + 前景 About 文案" width="800"></a>
-</p>
-
 一个基于 **React Three Fiber + TypeScript** 的滚动式个人 3D 简历：一层固定的 3D 背景（会随滚动运镜的人物模型）+ 一层可滚动的 HTML 内容（About → 履历 → 作品集）。相机路径直接复用 glb 里烘好的动画，滚动条只是「刮」时间轴，再叠上自动对焦景深和眼球跟随光标。纯前端 SPA，`npm run build` 出来就是一个静态 `dist/`，扔哪都能跑。
 
 > **开源说明（先读这段）**
@@ -163,7 +159,7 @@ web/
     ui/
       Resume.tsx         履历时间轴（含个人数据）
       Works.tsx          作品集画廊 + 详情弹窗
-      LoadingScreen.tsx / NoiseOverlay.tsx / SocialIcons.tsx / ZooopLogo.tsx
+      LoadingScreen.tsx / NoiseOverlay.tsx / SocialIcons.tsx
   public/
     models/  fonts/  images/  textures/   静态素材
   scripts/compress-media.sh                媒体压缩脚本（ffmpeg，原地压缩）

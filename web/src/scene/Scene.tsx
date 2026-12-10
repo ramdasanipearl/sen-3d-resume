@@ -14,13 +14,13 @@ const M = POINTS.length // 时间轴节点数（= 履历条数），从名单推
 const RESUME_FRAMES = M * FRAMES_PER_NODE // 履历区帧数：每节点 FRAMES_PER_NODE 帧（节点 k → 第 k·50 帧）
 const WORKS_ENTRANCE = 50 // 作品区"入场"（画廊屏幕从底部滑入覆盖）占的帧数
 const FPS = 24 // 所有 clip @24fps 共享时间轴；相机动画总帧数运行时从 CameraAction clip 读（见 totalFrames）
-const NODE_LINE = 0.3 // 节点"终点"参考线：条目顶部到达视口该高度(从上 30%)时锁定为该节点
+const NODE_LINE = 0.55 // 节点"终点"参考线：条目顶部到达视口该高度(从上 55%)时锁定为该节点（原 0.3：镜头比文字晚一站）
 
 // 上下渐变背景球（包裹相机），两端颜色可调
 function GradientBackground() {
   // glb 相机视角很窄(~23°)，只看到渐变中间一条；陡度把可见窄带拉伸出完整过渡
-  const top = '#6f906f'
-  const bottom = '#dbd3b5'
+  const top = '#F7D6DF'
+  const bottom = '#EBB5C6'
   const steep = 1.4
 
   const uniforms = useMemo(

@@ -22,29 +22,28 @@ function Backdrop() {
 
 type Lang = 'en' | 'zh'
 
-const COPY = {
-  en: {
-    title: 'About Sen',
-    paragraphs: [
-      "I'm Sen — a creative technologist living where code meets art. I spend my days around coding, creativity, playful interaction & design, and CG work. I love studying and combining skills across different fields — to create, and to explore more possibilities.",
-    ],
-  },
-  zh: {
-    title: 'About Sen',
-    paragraphs: [
-      'I am Tianyun.',
-    ],
-  },
+// About copy (English only).
+const COPY: { title: string; paragraphs: string[]; links: { label: string; href: string }[] } = {
+  title: 'About Pearl',
+  paragraphs: [
+    "I am an Electronics Engineering student at MIT Manipal (batch of 2027). I bring an engineer's logic to business problems. I founded and helped lead ChipMIT, MIT Manipal's first chip design club, interned in optical fiber quality assurance, and built SQL and Excel analytics projects. Outside work: dancing, writing, crocheting.",
+  ],
+  links: [
+    { label: 'ramdasani.pearl@gmail.com', href: 'mailto:ramdasani.pearl@gmail.com' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/pearlramdasani1905' },
+  ],
 }
 
 function Hero({ lang, cueOpacity }: { lang: Lang; cueOpacity: MotionValue<number> }) {
-  const { title, paragraphs } = COPY[lang]
+  const { title, paragraphs, links } = COPY
   const aboutRef = useRef(null)
-  // 触发起点提前：about 顶部位于视口 60% 处即开始（offset[0] 进度 0），到达顶部为进度 1
-  const { scrollYProgress } = useScroll({
-    target: aboutRef,
-    offset: ['start 0.6', 'start start'],
-  })
+  // Progress runs from 0 at the top of the page to 1 after 60% of a screen of scrolling
+  // (the same distance as the original 'start 0.6' → 'start start' range). Measuring from
+  // the page scroll, not the About box's position, keeps the About text sharp and fully
+  // opaque at rest however tall its panel is.
+  const { scrollY } = useScroll()
+  const vh = typeof window !== 'undefined' ? window.innerHeight : 800
+  const scrollYProgress = useTransform(scrollY, [0, vh * 0.6], [0, 1])
   // 透明度在 about 顶部升到约 30vh 时归 0：起点 60%→进度 p 时顶部在 0.6×(1−p)，
   // 令 =0.3 解得 p=0.5，故 opacity 区间 [0, 0.5]
   const blur = useTransform(scrollYProgress, [0, 0.5], ['blur(0px)', 'blur(16px)'])
@@ -71,6 +70,20 @@ function Hero({ lang, cueOpacity }: { lang: Lang; cueOpacity: MotionValue<number
               {p}
             </motion.p>
           ))}
+          <motion.p className="about-body" style={{ y: bodyY }}>
+            {links.map((l, i) => (
+              <span key={l.href}>
+                {i > 0 && '  ·  '}
+                <a
+                  className="about-link"
+                  href={l.href}
+                  {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  {l.label}
+                </a>
+              </span>
+            ))}
+          </motion.p>
         </div>
       </motion.div>
       <motion.div className="scroll-cue" style={{ opacity: cueOpacity }} aria-hidden="true">
@@ -92,7 +105,7 @@ function LangToggle({ lang, onToggle }: { lang: Lang; onToggle: () => void }) {
 }
 
 export default function App() {
-  const [lang, setLang] = useState<Lang>('zh')
+  const [lang, setLang] = useState<Lang>('en')
   const { scrollY } = useScroll()
   // 作品区蒙层：以作品区顶部从视口底进入到视口中部的进度，驱动 3D 渐暗 + 模糊
   const worksRef = useRef(null)
@@ -170,12 +183,12 @@ export default function App() {
         <span className="hero-mark bl">+</span>
         <span className="hero-mark br">+</span>
         <div className="hero-meta hm-tl">
-          <span className="hm-name">Sen Zheng 郑越升</span>
-          <span>Creative Technologist</span>
+          <span className="hm-name">Pearl Ramdasani</span>
+          <span>Electronics Engineering Student</span>
         </div>
         <div className="hero-meta hm-tr">Portfolio — 2026</div>
-        <div className="hero-meta hm-bl">Code · Art · Play</div>
-        <div className="hero-meta hm-right">Based in Shenzhen</div>
+        <div className="hero-meta hm-bl">I bring an engineer's logic to business problems</div>
+        <div className="hero-meta hm-right">Based in Mumbai</div>
       </motion.div>
 
       {/* 全屏胶片噪点蒙层（multiply 混合） */}
@@ -186,6 +199,15 @@ export default function App() {
         <Hero lang={lang} cueOpacity={cueOpacity} />
         <Resume lang={lang} />
         <Works lang={lang} innerRef={worksRef} />
+        {/* credit footer, after "Let's talk" (the original code is MIT; see LICENSE / NOTICE) */}
+        <footer className="site-credit">
+          <p className="site-credit-panel">
+            Original 3D portfolio code by{' '}
+            <a href="https://about.senbuzy.com" target="_blank" rel="noopener noreferrer">
+              Sen Zheng
+            </a>
+          </p>
+        </footer>
       </main>
     </>
   )

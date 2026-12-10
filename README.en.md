@@ -22,10 +22,6 @@
   <a href="README.md">简体中文</a>
 </p>
 
-<p align="center">
-  <a href="https://about.senbuzy.com/"><img src="docs/preview.jpg" alt="The 3D résumé hero: a scroll-driven character model behind the foreground About copy" width="800"></a>
-</p>
-
 A scroll-driven personal 3D résumé built on **React Three Fiber + TypeScript**: one fixed 3D background (a character model that reacts to scroll) plus scrollable HTML content in front (About → résumé → works). The camera path is the animation baked into the glb — the scrollbar just wipes through its timeline — with auto-focus depth-of-field and eye-follows-cursor layered on top. It's a pure front-end SPA: `npm run build` gives you a static `dist/` that runs anywhere.
 
 > **Open-source terms (read this first)**
@@ -163,7 +159,7 @@ web/
     ui/
       Resume.tsx         résumé timeline (holds personal data)
       Works.tsx          works gallery + detail modal
-      LoadingScreen.tsx / NoiseOverlay.tsx / SocialIcons.tsx / ZooopLogo.tsx
+      LoadingScreen.tsx / NoiseOverlay.tsx / SocialIcons.tsx
   public/
     models/  fonts/  images/  textures/   static assets
   scripts/compress-media.sh                media compression script (ffmpeg, in place)
