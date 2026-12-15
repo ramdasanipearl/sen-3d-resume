@@ -21,7 +21,7 @@ interface ResumeEntry {
   groups?: ResumeGroup[]
 }
 const RESUME: { title: string; entries: ResumeEntry[] } = {
-  title: 'Résumé',
+  title: 'Resume',
   entries: [
     {
       place: 'Manipal Institute of Technology',
