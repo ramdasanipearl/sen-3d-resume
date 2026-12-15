@@ -25,7 +25,7 @@ const RESUME: { title: string; entries: ResumeEntry[] } = {
   entries: [
     {
       place: 'Manipal Institute of Technology',
-      role: 'B.Tech Electronics Engineering · Batch of 2027 · CGPA\u00a07.87/10',
+      role: 'B.Tech Electronics Engineering · Batch of 2027 · CGPA\u00a07.95/10',
       points: [
         'Coursework: Banking and Payments, Fintech Services, Engineering Economics and Finance, Essentials of Management',
       ],
